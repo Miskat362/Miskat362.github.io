@@ -17,7 +17,7 @@ export default function Footer() {
           © {new Date().getFullYear()} {profile.name}. Crafted among the stars.
         </p>
         <p className="font-mono">
-          Built with ☕ X ❤️ using React · Framer Motion
+          Built with ☕ X ❤️ using React · Vite · Framer Motion
         </p>
       </div>
     </footer>
