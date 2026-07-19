@@ -1,0 +1,244 @@
+// ─────────────────────────────────────────────────────────────
+//  All site content lives here. Edit this file to update the site.
+// ─────────────────────────────────────────────────────────────
+
+export const profile = {
+  name: 'Miskat Ahmmed',
+  firstName: 'Miskat',
+  role: 'Researcher & AI/ML Engineer',
+  tagline:
+    'Researcher building intelligent systems across machine learning, deep learning, and NLP — with recent work in network security and LLM safety.',
+  location: 'Bangladesh',
+  email: 'memiskat362@gmail.com',
+  resumeUrl: '', // add a link to your CV/resume PDF if you have one
+  status: 'Two papers accepted at ECCT 2026',
+  // Paste your ORCID here, e.g. '0000-0002-1825-0097'. Leave empty to hide it.
+  orcid: '',
+}
+
+export const socials = [
+  { label: 'GitHub', handle: '@Miskat362', url: 'https://github.com/Miskat362', icon: 'github' },
+  { label: 'LinkedIn', handle: 'miskat-ahmmed', url: 'https://www.linkedin.com/in/miskat-ahmmed/', icon: 'linkedin' },
+  { label: 'LeetCode', handle: 'miskat362', url: 'https://leetcode.com/miskat362', icon: 'code' },
+  { label: 'Codeforces', handle: 'miskat362', url: 'https://codeforces.com/profile/miskat362', icon: 'code' },
+  { label: 'Email', handle: 'memiskat362@gmail.com', url: 'mailto:memiskat362@gmail.com', icon: 'mail' },
+]
+
+export const about = {
+  paragraphs: [
+    "I'm a researcher and AI/ML engineer with a deep passion for turning data into intelligent systems. My work spans machine learning, deep learning, natural language processing, and computer vision.",
+    "I enjoy the full arc of a problem: reading the literature, forming a hypothesis, building models, and shipping something that actually works. My recent research spans network intrusion detection and LLM security, with two papers accepted at ECCT 2026 (Atlantis Press, Springer Nature).",
+    "When I'm not training models or reading papers, I'm sharpening fundamentals through competitive programming and building projects that push me into new territory.",
+  ],
+  highlights: [
+    { value: '2', label: 'Accepted papers (ECCT 2026)' },
+    { value: '20+', label: 'Public repositories' },
+    { value: 'ML · DL', label: 'Security · NLP focus' },
+  ],
+}
+
+// Grouped skills. Icons are rendered as glowing pills.
+export const skills = [
+  {
+    category: 'Languages',
+    items: ['Python', 'C', 'C++', 'Java', 'Bash', 'LaTeX', 'HTML5', 'CSS3'],
+  },
+  {
+    category: 'ML & Data Science',
+    items: ['PyTorch', 'TensorFlow', 'scikit-learn', 'NumPy', 'Pandas', 'Matplotlib', 'Plotly', 'OpenCV', 'MLflow'],
+  },
+  {
+    category: 'Frameworks & Web',
+    items: ['FastAPI', 'Flask', 'Jinja', 'Streamlit'],
+  },
+  {
+    category: 'Databases',
+    items: ['MongoDB', 'MySQL', 'SQLite'],
+  },
+  {
+    category: 'DevOps & Cloud',
+    items: ['AWS', 'Docker', 'Git', 'GitHub Actions', 'Anaconda'],
+  },
+  {
+    category: 'Other Tools',
+    items: ['VS Code', 'Jupyter Notebook', 'Google Colab', 'Linux', 'Windows', 'Markdown', 'Raspberry Pi', 'Canva', 'Microsoft Office'],
+  }
+]
+
+// Featured projects — pulled from real GitHub repos.
+// `images`: local files in /public are yours; loremflickr URLs pull a themed
+// image from the internet. More than one image renders as an auto slideshow.
+export const projects = [
+  {
+    title: 'Scalable Recommendation Engine',
+    description:
+      'A recommendation system designed with scalability in mind — collaborative and content-based filtering built to serve results efficiently at scale.',
+    tags: ['Python', 'ML', 'Recommenders'],
+    url: 'https://github.com/Miskat362/scalable-recomendation-engine',
+    accent: 'cyan',
+    images: ['/Movie-recomendation.jpg'],
+  },
+  {
+    title: 'voice2gov',
+    description:
+      'A voice-driven model bridging citizens and government services — speech processing meets practical NLP for civic tech.',
+    tags: ['Python', 'NLP', 'Speech'],
+    url: 'https://github.com/Miskat362/voice2gov-model',
+    accent: 'violet',
+    images: ['/voice2gov-1.jpg', '/voice2gov-2.jpg'],
+  },
+  {
+    title: 'Network Security ML',
+    description:
+      'Machine learning applied to network security — detecting anomalies and threats in network traffic using data-driven models.',
+    tags: ['Python', 'ML', 'Security'],
+    url: 'https://github.com/Miskat362/network-security-ml',
+    accent: 'pink',
+    images: ['/Network-security-1.jpg', '/Network-security-2.jpg'],
+  },
+  {
+    title: 'Student Performance ML',
+    description:
+      'A predictive modeling project analyzing the factors behind student performance, with a full ML pipeline and evaluation.',
+    tags: ['Jupyter', 'ML', 'Analytics'],
+    url: 'https://github.com/Miskat362/student-performance-ml-project',
+    accent: 'violet',
+    images: ['/Student-performance-1.jpg', '/Student-performance-2.jpg'],
+  },
+  {
+    title: 'Farm Management System',
+    description:
+      'A comprehensive database management system for agricultural operations, developed as a university project for a DBMS (Database Management System) course.',
+    tags: ['SQL', 'UML', 'ERD'],
+    url: 'https://github.com/Miskat362/farm-management-system',
+    accent: 'cyan',
+    images: ['https://loremflickr.com/800/600/farm,agriculture?lock=21'],
+  },
+  {
+    title: 'Algerian Forest Fire',
+    description:
+      'Regression and classification models predicting forest fire risk from meteorological data — practical applied ML.',
+    tags: ['Jupyter', 'Regression', 'EDA'],
+    url: 'https://github.com/Miskat362/algerian-forest-fire',
+    accent: 'pink',
+    images: ['https://loremflickr.com/800/600/forest,wildfire?lock=7'],
+  },
+  {
+    title: 'School Management System',
+    description:
+      'A robust, terminal-based project built in Java using core Object-Oriented Programming (OOP) principles to streamline administrative tasks for educational institutions.',
+    tags: ['Java', 'OOP', 'CLI'],
+    url: 'https://github.com/Miskat362/SchoolManagementSystem',
+    accent: 'cyan',
+    images: ['https://loremflickr.com/800/600/school,classroom?lock=14'],
+  },
+  {
+    title: 'Algorithms 101',
+    description:
+      'A curated collection of data structures and algorithms in C++ — the foundation behind competitive programming.',
+    tags: ['C++', 'DSA', 'CP'],
+    url: 'https://github.com/Miskat362/algorithms101',
+    accent: 'violet',
+    images: ['https://loremflickr.com/800/600/code,algorithm?lock=33'],
+  },
+]
+
+// ─── Research ───────────────────────────────────────────────────────────
+// Your name is auto-bolded in the author list. A trailing '*' marks the
+// corresponding author (rendered as a small superscript). No images here.
+export const research = [
+  {
+    title:
+      'Semantic Feature Mapping for Enhanced Cross-Dataset Generalization in Network Intrusion Detection Systems',
+    authors: [
+      'Md Miskat Ahmmed Emon*',
+      'Md. Asikur Rahman Khan',
+      'Md Habibul Arif',
+      'Md. Zarafat Islam',
+      'Md. Abdul Based',
+    ],
+    venue:
+      'International Conference on Electrical, Computer and Communication Technologies (ECCT 2026) · ACSR, Atlantis Press (Springer Nature)',
+    year: '2026',
+    status: 'Accepted',
+    abstract:
+      'A semantic feature-mapping approach that improves how network intrusion detection systems generalize across different datasets — closing the gap between the data a model is trained on and the traffic it faces in the wild.',
+    tags: ['Network Security', 'Intrusion Detection', 'Machine Learning', 'Generalization'],
+    url: '',
+  },
+  {
+    title:
+      'Risk-Aware Prompt Injection Detection via Safe Abstraction and Generative Augmentation',
+    authors: [
+      'Md. Asikur Rahman Khan',
+      'Md Miskat Ahmmed Emon*',
+      'Md Habibul Arif',
+      'Md. Abdul Based',
+      'Md. Zarafat Islam',
+    ],
+    venue:
+      'International Conference on Electrical, Computer and Communication Technologies (ECCT 2026) · ACSR, Atlantis Press (Springer Nature)',
+    year: '2026',
+    status: 'Accepted',
+    abstract:
+      'A risk-aware framework for detecting prompt injection attacks on LLMs, combining safe abstraction with generative data augmentation to catch adversarial inputs while limiting exposure to unsafe content.',
+    tags: ['LLM Security', 'Prompt Injection', 'NLP', 'Generative Augmentation'],
+    url: '',
+  },
+]
+
+export const experience = [
+  {
+    period: 'Present',
+    title: 'AI/ML Engineer & Researcher',
+    org: 'Independent · Research & Projects',
+    description:
+      'Building end-to-end machine learning systems — from data pipelines to deployable models — with active research work.',
+  },
+  {
+    period: '2026',
+    title: 'Researcher · Two Papers Accepted at ECCT 2026',
+    org: 'ACSR · Atlantis Press (Springer Nature)',
+    description:
+      'Co-authored two papers accepted at ECCT 2026 — one on cross-dataset generalization for network intrusion detection, and one on risk-aware prompt injection detection for LLMs. Corresponding author on the intrusion detection work.',
+  },
+  {
+    period: 'Ongoing',
+    title: 'Competitive Programmer',
+    org: 'LeetCode · Codeforces · HackerRank',
+    description:
+      'Sharpening algorithmic and problem-solving skills across major competitive programming platforms.',
+  },
+]
+
+export const education = [
+  {
+    period: '2023 — Present',
+    degree: 'B.Sc. in Computer Science and Engineering',
+    school: 'Dhaka International University',
+    detail: 'Currently focusing on Programming, Cyber Security, Networking, and AI/ML through academic coursework and practical lab projects.',
+  },
+  {
+    period: 'Aug 2020 — Dec 2022',
+    degree: 'HSC, Science',
+    school: 'Government Science College',
+    detail: 'GPA 5.00',
+  },
+  {
+    period: 'Jan 2017 — Feb 2020',
+    degree: 'SSC, Science',
+    school: 'Sholi Banani High School',
+    detail: 'GPA 5.00',
+  },
+]
+
+export const nav = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Projects', href: '#projects' },
+  { label: 'Research', href: '#research' },
+  { label: 'Journey', href: '#journey' },
+  { label: 'Education', href: '#education' },
+  { label: 'Contact', href: '#contact' },
+]

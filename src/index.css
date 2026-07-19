@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens — RGB triplets so Tailwind's /opacity modifiers work.
+   ink  = primary text/foreground   mist = muted foreground
+   line = borders                   surface = glass fill              */
+:root,
+.dark {
+  color-scheme: dark;
+  --color-ink: 255 255 255;
+  --color-mist: 233 213 255;
+  --color-line: 255 255 255;
+  --color-surface: 255 255 255;
+  --page-bg: #05010f;
+  --glass-fill: 0.03;
+  --glass-line: 0.1;
+  --scrollbar-track: #05010f;
+}
+
+.light {
+  color-scheme: light;
+  --color-ink: 26 15 61; /* deep galaxy indigo as near-black */
+  --color-mist: 76 60 120;
+  --color-line: 60 40 110;
+  --color-surface: 255 255 255;
+  --page-bg: #eef0fb;
+  --glass-fill: 0.55;
+  --glass-line: 0.5;
+  --scrollbar-track: #dfe2f5;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--page-bg);
+  color: rgb(var(--color-mist));
+  font-family: 'Sora', system-ui, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#7c3aed, #22d3ee);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(#8b5cf6, #67e8f9);
+}
+
+::selection {
+  background: rgba(124, 58, 237, 0.5);
+  color: #fff;
+}
+
+@layer components {
+  .glass {
+    border: 1px solid rgb(var(--color-line) / var(--glass-line));
+    background: rgb(var(--color-surface) / var(--glass-fill));
+    @apply backdrop-blur-xl;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-galaxy-cyan via-galaxy-pink to-galaxy-violet bg-clip-text text-transparent;
+    background-size: 200% auto;
+  }
+
+  .section-heading {
+    @apply font-display text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Animated gradient border for cards */
+.glow-border {
+  position: relative;
+}
+.glow-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.5), rgba(124, 58, 237, 0.1), rgba(232, 121, 249, 0.5));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.glow-border:hover::before {
+  opacity: 1;
+}
+
+/* ── Shooting / falling stars ─────────────────────────────────────────── */
+.shooting-stars {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+}
+.shooting-star {
+  position: absolute;
+  top: var(--start-top, -10%);
+  left: var(--start-left, 50%);
+  width: 2px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgb(var(--color-ink));
+  box-shadow: 0 0 6px 1px rgb(var(--color-ink) / 0.8);
+  opacity: 0;
+  transform: rotate(var(--angle, 45deg));
+  animation: shoot var(--duration, 3s) var(--delay, 0s) linear infinite;
+}
+/* The streaking tail */
+.shooting-star::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: var(--tail, 90px);
+  height: 1px;
+  transform: translateY(-50%);
+  background: linear-gradient(
+    270deg,
+    rgb(var(--color-ink)),
+    rgba(136, 146, 255, 0.4),
+    transparent
+  );
+}
+@keyframes shoot {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--angle, 45deg)) translateX(0);
+  }
+  8% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle, 45deg)) translateX(var(--travel, 120vmax));
+  }
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .shooting-star {
+    animation: none;
+    display: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
