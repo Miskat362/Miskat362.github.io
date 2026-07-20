@@ -112,7 +112,7 @@ export const projects = [
     tags: ['SQL', 'UML', 'ERD'],
     url: 'https://github.com/Miskat362/farm-management-system',
     accent: 'cyan',
-    images: ['https://loremflickr.com/800/600/farm,agriculture?lock=21'],
+    images: ['/farm-management-system.jpg'],
   },
   {
     title: 'Algerian Forest Fire',
@@ -121,7 +121,7 @@ export const projects = [
     tags: ['Jupyter', 'Regression', 'EDA'],
     url: 'https://github.com/Miskat362/algerian-forest-fire',
     accent: 'pink',
-    images: ['https://loremflickr.com/800/600/forest,wildfire?lock=7'],
+    images: ['/algeria-forest-fire.jpg'],
   },
   {
     title: 'School Management System',
@@ -130,7 +130,7 @@ export const projects = [
     tags: ['Java', 'OOP', 'CLI'],
     url: 'https://github.com/Miskat362/SchoolManagementSystem',
     accent: 'cyan',
-    images: ['https://loremflickr.com/800/600/school,classroom?lock=14'],
+    images: ['/school-management-system.jpg'],
   },
   {
     title: 'Algorithms 101',
@@ -139,7 +139,7 @@ export const projects = [
     tags: ['C++', 'DSA', 'CP'],
     url: 'https://github.com/Miskat362/algorithms101',
     accent: 'violet',
-    images: ['https://loremflickr.com/800/600/code,algorithm?lock=33'],
+    images: ['/algorithms.webp'],
   },
 ]
 

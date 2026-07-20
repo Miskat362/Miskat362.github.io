@@ -5,8 +5,7 @@
 /* Theme tokens — RGB triplets so Tailwind's /opacity modifiers work.
    ink  = primary text/foreground   mist = muted foreground
    line = borders                   surface = glass fill              */
-:root,
-.dark {
+:root {
   color-scheme: dark;
   --color-ink: 255 255 255;
   --color-mist: 233 213 255;
@@ -16,18 +15,6 @@
   --glass-fill: 0.03;
   --glass-line: 0.1;
   --scrollbar-track: #05010f;
-}
-
-.light {
-  color-scheme: light;
-  --color-ink: 26 15 61; /* deep galaxy indigo as near-black */
-  --color-mist: 76 60 120;
-  --color-line: 60 40 110;
-  --color-surface: 255 255 255;
-  --page-bg: #eef0fb;
-  --glass-fill: 0.55;
-  --glass-line: 0.5;
-  --scrollbar-track: #dfe2f5;
 }
 
 * {
