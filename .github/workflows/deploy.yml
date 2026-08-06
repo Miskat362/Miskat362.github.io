@@ -1,19 +1,15 @@
 name: Deploy to GitHub Pages
 
 on:
-  # Deploy on every push to the main branch
   push:
     branches: [main]
-  # Allow manual runs from the Actions tab
   workflow_dispatch:
 
-# Permissions the GITHUB_TOKEN needs to publish Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Only one deploy at a time; don't cancel an in-progress run
 concurrency:
   group: pages
   cancel-in-progress: false
@@ -37,10 +33,30 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Detect and verify build output
+        id: detect
+        run: |
+          set -e
+          echo "Looking for build output directory among: dist public build out .output"
+          for D in dist public build out .output; do
+            if [ -d "$D" ] && [ "$(ls -A "$D" 2>/dev/null)" ]; then
+              echo "Found build output: $D"
+              echo "Listing $D:"
+              ls -la "$D"
+              echo "output_dir=$D" >> "$GITHUB_OUTPUT"
+              du -sh "$D" || true
+              exit 0
+            fi
+          done
+          echo "ERROR: No build output found in dist, public, build, out, or .output" >&2
+          echo "Repo root listing for debugging:"
+          ls -la
+          exit 1
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: ${{ steps.detect.outputs.output_dir }}
 
   deploy:
     needs: build
