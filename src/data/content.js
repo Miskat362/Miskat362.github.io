@@ -10,7 +10,7 @@ export const profile = {
     'Researcher building intelligent systems across machine learning, deep learning, and NLP — with recent work in network security and LLM safety.',
   location: 'Bangladesh',
   email: 'memiskat362@gmail.com',
-  resumeUrl: '', // add a link to your CV/resume PDF if you have one
+  resumeUrl: '/Miskat_Ahmmed_Resume.pdf', // add a link to your CV/resume PDF if you have one
   status: 'Two papers accepted at ECCT 2026',
   // Paste your ORCID here, e.g. '0000-0002-1825-0097'. Leave empty to hide it.
   orcid: '',
@@ -19,8 +19,8 @@ export const profile = {
 export const socials = [
   { label: 'GitHub', handle: '@Miskat362', url: 'https://github.com/Miskat362', icon: 'github' },
   { label: 'LinkedIn', handle: 'miskat-ahmmed', url: 'https://www.linkedin.com/in/miskat-ahmmed/', icon: 'linkedin' },
-  { label: 'LeetCode', handle: 'miskat362', url: 'https://leetcode.com/miskat362', icon: 'code' },
-  { label: 'Codeforces', handle: 'miskat362', url: 'https://codeforces.com/profile/miskat362', icon: 'code' },
+  { label: 'LeetCode', handle: 'miskat362', url: 'https://leetcode.com/miskat362', icon: 'leetcode' },
+  { label: 'Phone', handle: '+8801758044579', url: 'tel:+8801758044579', icon: 'phone' },
   { label: 'Email', handle: 'memiskat362@gmail.com', url: 'mailto:memiskat362@gmail.com', icon: 'mail' },
 ]
 

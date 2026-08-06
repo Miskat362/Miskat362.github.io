@@ -59,6 +59,16 @@ export default function Hero() {
             View my work
             <ArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" width={18} height={18} />
           </a>
+          {profile.resumeUrl && (
+            <a
+              href={profile.resumeUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full glass px-7 py-3.5 font-semibold text-ink transition-colors hover:bg-ink/10"
+            >
+              Download Resume
+            </a>
+          )}
           <a
             href="#contact"
             className="inline-flex items-center gap-2 rounded-full glass px-7 py-3.5 font-semibold text-ink transition-colors hover:bg-ink/10"
