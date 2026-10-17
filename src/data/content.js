@@ -232,12 +232,227 @@ export const education = [
   },
 ]
 
+export const certificates = [
+  // ── 1. Conference Papers (ECCT 2026) ────────────────────────
+  {
+    title: 'ECCT 2026 Presentation Certificate (Paper ID: 400)',
+    issuer: 'ECCT 2026 · Atlantis Press (Springer Nature)',
+    category: 'Conference',
+    date: 'May 2026',
+    image: '/certificates/400.jpg',
+    description:
+      'Certificate of Appreciation for presenting the research paper "Semantic Feature Mapping for Enhanced Cross-Dataset Generalization in Network Intrusion Detection Systems". Focuses on closing dataset generalization gaps in intrusion detection.',
+  },
+  {
+    title: 'ECCT 2026 Presentation Certificate (Paper ID: 399)',
+    issuer: 'ECCT 2026 · Atlantis Press (Springer Nature)',
+    category: 'Conference',
+    date: 'May 2026',
+    image: '/certificates/399.jpg',
+    description:
+      'Certificate of Appreciation for presenting the research paper "Risk-Aware Prompt Injection Detection via Safe Abstraction and Generative Augmentation". Focuses on novel defense architectures for LLM prompt injection security.',
+  },
+
+  // ── 2. Solvio Hackathon ─────────────────────────────────────
+  {
+    title: 'Top 50 Teams — SOLVIO AI Hackathon 2025',
+    issuer: 'Sheba Platform & SheSTEM',
+    category: 'Competitions & Industry',
+    date: 'Nov 2025',
+    image: '/certificates/SOLVIO_Top50_Certificate_Team_381.png',
+    description:
+      'Certificate of Excellence awarded to team NextGen NeuraSolve (Team ID: 381) for securing a top 50 national ranking. Recognized for outstanding AI innovation and practical problem-solving in Bangladesh\'s largest AI hackathon.',
+  },
+
+  // ── 3. NetCom Learning ──────────────────────────────────────
+  {
+    title: 'Agent X Certificate of Achievement',
+    issuer: 'NetCom Learning',
+    category: 'Competitions & Industry',
+    date: 'Sep 2025',
+    image: '/certificates/Certificate Final.jpg',
+    description:
+      'Accreditation for successfully completing the Agent X autonomous AI agent development program. Demonstrates practical mastery of agentic automation pipelines and workflow execution.',
+  },
+
+  // ── 4. AI-CERTS ─────────────────────────────────────────────
+  {
+    title: 'AI+ Prompt Engineer Level 1™',
+    issuer: 'AI CERTs™',
+    category: 'Competitions & Industry',
+    date: 'Jun 2025',
+    image: '/certificates/Certificate.jpg',
+    description:
+      'Globally recognized blockchain-verified credential validating foundational and applied prompt engineering competencies. Covers prompt optimization, systemic framing, and LLM output steering.',
+  },
+
+  // ── 5. Cyber Security Club DIU ──────────────────────────────
+  {
+    title: 'Enterprise Network Infrastructure: Configuration, Administration & Management',
+    issuer: 'Cyber Security Club DIU',
+    category: 'Competitions & Industry',
+    date: 'Oct 2026',
+    image: '/certificates/cyberSec.jpg',
+    description:
+      'Certificate of Participation awarded for successfully completing the seminar on enterprise network architecture, administration protocols, and infrastructure security at Dhaka International University.',
+  },
+
+  // ── 6. Anthropic ────────────────────────────────────────────
+  {
+    title: 'Claude Code 101',
+    issuer: 'Anthropic',
+    category: 'Anthropic',
+    date: '2025',
+    image: '/certificates/claude-101.jpg',
+    description:
+      'Certificate of Completion covering terminal-first agentic coding workflows with Claude Code. Focuses on accelerated codebase comprehension, automated edits, and command orchestration.',
+  },
+  {
+    title: 'Introduction to Agent Skills',
+    issuer: 'Anthropic',
+    category: 'Anthropic',
+    date: '2025',
+    image: '/certificates/claude-agent-skills.jpg',
+    description:
+      'Covers the principles of extending Claude agents using custom tools and standardized agent skills. Teaches modular system prompt authoring and reproducible tool integration.',
+  },
+  {
+    title: 'Introduction to Subagents',
+    issuer: 'Anthropic',
+    category: 'Anthropic',
+    date: '2025',
+    image: '/certificates/claude-subagents.jpg',
+    description:
+      'Comprehensive study of multi-agent architectures, specialized subagent dispatching, and task delegation. Focuses on isolating context windows to solve complex multi-step problems.',
+  },
+  {
+    title: 'Deploying Claude Enterprise with Confidence',
+    issuer: 'Anthropic',
+    category: 'Anthropic',
+    date: '2025',
+    image: '/certificates/claude-enterprise.jpg',
+    description:
+      'Validates proficiency in deploying enterprise Claude workspaces with stringent data governance, safety boundaries, and organizational access controls.',
+  },
+  {
+    title: 'AI Fluency for Students',
+    issuer: 'Anthropic · UCC · HEA',
+    category: 'Anthropic',
+    date: '2025',
+    image: '/certificates/claude-ai-for-students.jpg',
+    description:
+      'Foundational certification covering responsible AI usage, generative model limitations, and effective academic prompting techniques.',
+  },
+
+  // ── 6. Microsoft ────────────────────────────────────────────
+  {
+    title: 'Get Started with Microsoft 365 Copilot',
+    issuer: 'Microsoft',
+    category: 'Microsoft',
+    date: 'Jun 2025',
+    image: '/certificates/1_page-0010.jpg',
+    description:
+      'Introduces core architecture, data security frameworks, and everyday productivity scenarios enabled by Microsoft 365 Copilot.',
+  },
+  {
+    title: 'Introduction to Microsoft 365 Copilot',
+    issuer: 'Microsoft',
+    category: 'Microsoft',
+    date: 'Jun 2025',
+    image: '/certificates/1_page-0002.jpg',
+    description:
+      'Deep dive into Copilot integrations across Word, Excel, PowerPoint, and Teams to supercharge office workflows.',
+  },
+  {
+    title: 'Explore the Possibilities with Microsoft 365 Copilot',
+    issuer: 'Microsoft',
+    category: 'Microsoft',
+    date: 'Jun 2025',
+    image: '/certificates/1_page-0003.jpg',
+    description:
+      'Covers cross-app business intelligence, contextual organizational graphs, and automated synthesis across enterprise assets.',
+  },
+  {
+    title: 'Craft Effective Prompts for Microsoft 365 Copilot',
+    issuer: 'Microsoft',
+    category: 'Microsoft',
+    date: 'Jun 2025',
+    image: '/certificates/1_page-0001.jpg',
+    description:
+      'Hands-on techniques for crafting robust prompts with explicit goals, context, expectations, and source references.',
+  },
+  {
+    title: 'Craft Effective Prompts for Microsoft 365 Copilot (Achievement Milestone)',
+    issuer: 'Microsoft',
+    category: 'Microsoft',
+    date: 'Jun 2025',
+    image: '/certificates/1_page-0012.jpg',
+    description:
+      'Milestone trophy credential earned for demonstrating practical mastery in prompt design and conversational steerability.',
+  },
+  {
+    title: 'Create and Draft with Microsoft 365 Copilot',
+    issuer: 'Microsoft',
+    category: 'Microsoft',
+    date: 'Jun 2025',
+    image: '/certificates/1_page-0006.jpg',
+    description:
+      'Techniques for ideating, structuring, and drafting complex documents and slide decks from scratch with AI assistance.',
+  },
+  {
+    title: 'Summarize and Simplify Information with Microsoft 365 Copilot',
+    issuer: 'Microsoft',
+    category: 'Microsoft',
+    date: 'Jun 2025',
+    image: '/certificates/1_page-0005.jpg',
+    description:
+      'Extracting essential decisions, action items, and executive summaries from dense meeting transcripts and document libraries.',
+  },
+  {
+    title: 'Edit and Transform Content with Microsoft 365 Copilot',
+    issuer: 'Microsoft',
+    category: 'Microsoft',
+    date: 'Jun 2025',
+    image: '/certificates/1_page-0007.jpg',
+    description:
+      'Refining written communications by adjusting tone, restructuring tables, and converting unstructured notes into polished reports.',
+  },
+  {
+    title: 'Ask Questions and Analyze Content with Microsoft 365 Copilot',
+    issuer: 'Microsoft',
+    category: 'Microsoft',
+    date: 'Jun 2025',
+    image: '/certificates/1_page-0009.jpg',
+    description:
+      'Querying and synthesizing insights across corporate emails, chats, and internal documentation using natural language queries.',
+  },
+  {
+    title: 'Optimize and Extend Microsoft 365 Copilot',
+    issuer: 'Microsoft',
+    category: 'Microsoft',
+    date: 'Jun 2025',
+    image: '/certificates/1_page-0004.jpg',
+    description:
+      'Exploring Copilot extensibility, Graph connectors, and custom plugins to integrate proprietary business systems.',
+  },
+  {
+    title: 'Introduction to AI Skills for Nonprofits',
+    issuer: 'Microsoft',
+    category: 'Microsoft',
+    date: 'Jun 2025',
+    image: '/certificates/1_page-0011.jpg',
+    description:
+      'Leveraging AI capabilities to maximize social impact, automate donor outreach, and streamline mission-critical operations.',
+  },
+]
+
 export const nav = [
   { label: 'Home', href: '#home' },
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
   { label: 'Research', href: '#research' },
+  { label: 'Certificates', href: '#certificates' },
   { label: 'Journey', href: '#journey' },
   { label: 'Education', href: '#education' },
   { label: 'Contact', href: '#contact' },
