@@ -12,6 +12,7 @@ import Experience from './components/Experience'
 import Education from './components/Education'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import MarginThread from './components/MarginThread'
 
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
@@ -170,17 +171,20 @@ export default function App() {
         <CertificatesPage onBack={backToHome} />
       ) : (
         <>
-          <main id="main" tabIndex={-1} className="relative z-10 focus:outline-none">
-            <Hero />
-            <About />
-            <Skills />
-            <Projects />
-            <Research />
-            <Certificates onViewAll={openCertificatesPage} />
-            <Experience />
-            <Education />
-            <Contact />
-          </main>
+          <div className="relative">
+            <MarginThread />
+            <main id="main" tabIndex={-1} className="relative z-10 focus:outline-none">
+              <Hero />
+              <About />
+              <Skills />
+              <Projects />
+              <Research />
+              <Certificates onViewAll={openCertificatesPage} />
+              <Experience />
+              <Education />
+              <Contact />
+            </main>
+          </div>
           <Footer />
         </>
       )}

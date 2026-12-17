@@ -65,6 +65,7 @@ names — never as a technical costume or a section label.
 | Education | three records hung from their own rules |
 | Contact | sign-off: statement, email as a large serif link, channels as labelled lines |
 | Archive page | `#/certificates`: same sheet under its own H1 (cards H2), instant scroll-to-top with focus and title update, category filters as underlined text, bottom-ruled search with live count |
+| Margin thread | one continuous ink thread in the right margin; six compact motifs plus quiet tick pass-throughs, no labels beyond a single `loss` axis note; hidden below 1280px, spine and tiny nodes at 1280–1439px |
 
 ## Imagery
 
@@ -74,11 +75,15 @@ newer projects use real UI captures cropped to their focal panel. Certificates a
 
 ## Motion
 
-- One authored moment (hero entrance). Sections are static.
+- One authored moment (hero entrance) plus one ambient right-margin thread.
+- The thread is decorative and non-interactive: ink-only, 1px, hidden below 1280px, spine and tiny
+  nodes at 1280–1439px, full motifs at 1440px and above.
+- It draws with scroll and reveals motifs once; no loops, no accent, no cursor parallax, no second
+  progress meter.
 - Transitions 140–180ms on color, underline, opacity; transform ≤ 2px. No looping animation.
 - Link underline: 1px accent, grows from the left. `:focus-visible` 2px accent outline, 2px offset.
 - Navigation and close controls are native 44px targets on touch; mobile menu exits before scrolling; route changes jump instantly.
-- `prefers-reduced-motion` shortens everything to zero (including modal and menu transitions).
+- `prefers-reduced-motion` renders the thread static and shortens everything else to zero (including modal and menu transitions).
 
 ## Final state
 
