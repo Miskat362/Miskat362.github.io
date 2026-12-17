@@ -69,35 +69,20 @@ export function ArrowUpRight(props) {
   )
 }
 
-export function SparkleIcon(props) {
+export function ArrowLeft(props) {
   return (
     <svg {...base} {...props}>
-      <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2 2M16 16l2 2M18 6l-2 2M8 16l-2 2" />
-      <circle cx="12" cy="12" r="2.5" />
+      <path d="M19 12H5" />
+      <path d="m12 19-7-7 7-7" />
     </svg>
   )
 }
 
-export function OrcidIcon(props) {
-  // Official ORCID logo mark — green disc with "iD".
-  return (
-    <svg viewBox="0 0 256 256" width={20} height={20} {...props} fill="none" stroke="none">
-      <circle cx="128" cy="128" r="128" fill="#A6CE39" />
-      <g fill="#fff">
-        <path d="M86.3 186.2H70.9V79.1h15.4v107.1z" />
-        <path d="M108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4z" />
-        <path d="M88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z" />
-      </g>
-    </svg>
-  )
-}
-
-export function PaperIcon(props) {
+export function ArrowUp(props) {
   return (
     <svg {...base} {...props}>
-      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-      <path d="M14 2v6h6" />
-      <path d="M8 13h8M8 17h8M8 9h2" />
+      <path d="M12 19V5" />
+      <path d="m5 12 7-7 7 7" />
     </svg>
   )
 }

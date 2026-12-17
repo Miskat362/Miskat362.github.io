@@ -2,166 +2,128 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Theme tokens — RGB triplets so Tailwind's /opacity modifiers work.
-   ink  = primary text/foreground   mist = muted foreground
-   line = borders                   surface = glass fill              */
+/* ─────────────────────────────────────────────────────────────
+   Field Notebook — design tokens
+   Paper, ink, one seal-red accent. No gradients in chrome.
+   ───────────────────────────────────────────────────────────── */
 :root {
-  color-scheme: dark;
-  --color-ink: 255 255 255;
-  --color-mist: 233 213 255;
-  --color-line: 255 255 255;
-  --color-surface: 255 255 255;
-  --page-bg: #05010f;
-  --glass-fill: 0.03;
-  --glass-line: 0.1;
-  --scrollbar-track: #05010f;
+  color-scheme: light;
+
+  --paper: #f7f4ee;
+  --paper-raised: #fcfaf5;
+  --paper-sunken: #efeae1;
+
+  --ink: #1a1a17;
+  --ink-secondary: #3d3a33;
+  --ink-muted: #5f5b52;
+
+  --rule: #dcd6c9;
+  --accent: #a63a24;
+  --accent-press: #8a2e1b;
 }
 
-* {
-  scroll-behavior: smooth;
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
-html,
+/* Anchor navigation clears the fixed header. */
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--page-bg);
-  color: rgb(var(--color-mist));
-  font-family: 'Sora', system-ui, sans-serif;
+  background-color: var(--paper);
+  /* Paper grain: one faint noise layer, no blobs, no washes. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  color: var(--ink-secondary);
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.7;
   overflow-x: hidden;
-  transition: background-color 0.5s ease, color 0.5s ease;
-}
-
-body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom scrollbar */
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+h1 {
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+h2 {
+  line-height: 1.1;
+}
+
+h3 {
+  line-height: 1.25;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Browser surfaces belong to the palette, not the UA. */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 12px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--scrollbar-track);
+  background: var(--paper);
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(#7c3aed, #22d3ee);
+  background: #cec7b7;
+  border: 4px solid var(--paper);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(#8b5cf6, #67e8f9);
+  background: var(--ink-muted);
 }
 
 ::selection {
-  background: rgba(124, 58, 237, 0.5);
-  color: #fff;
+  background: rgba(166, 58, 36, 0.18);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 @layer components {
-  .glass {
-    border: 1px solid rgb(var(--color-line) / var(--glass-line));
-    background: rgb(var(--color-surface) / var(--glass-fill));
-    @apply backdrop-blur-xl;
-  }
-
-  .text-gradient {
-    @apply bg-gradient-to-r from-galaxy-cyan via-galaxy-pink to-galaxy-violet bg-clip-text text-transparent;
-    background-size: 200% auto;
-  }
-
   .section-heading {
-    @apply font-display text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl;
+    font-family: 'Newsreader', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
   }
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .measure {
+    max-width: 66ch;
+  }
+
+  /* Data, dates, stack names, figures. Never decoration. */
+  .meta {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-muted);
   }
 }
 
-/* Animated gradient border for cards */
-.glow-border {
-  position: relative;
-}
-.glow-border::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(34, 211, 238, 0.5), rgba(124, 58, 237, 0.1), rgba(232, 121, 249, 0.5));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-}
-.glow-border:hover::before {
-  opacity: 1;
-}
-
-/* ── Shooting / falling stars ─────────────────────────────────────────── */
-.shooting-stars {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  overflow: hidden;
-  pointer-events: none;
-}
-.shooting-star {
-  position: absolute;
-  top: var(--start-top, -10%);
-  left: var(--start-left, 50%);
-  width: 2px;
-  height: 2px;
-  border-radius: 999px;
-  background: rgb(var(--color-ink));
-  box-shadow: 0 0 6px 1px rgb(var(--color-ink) / 0.8);
-  opacity: 0;
-  transform: rotate(var(--angle, 45deg));
-  animation: shoot var(--duration, 3s) var(--delay, 0s) linear infinite;
-}
-/* The streaking tail */
-.shooting-star::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  right: 0;
-  width: var(--tail, 90px);
-  height: 1px;
-  transform: translateY(-50%);
-  background: linear-gradient(
-    270deg,
-    rgb(var(--color-ink)),
-    rgba(136, 146, 255, 0.4),
-    transparent
-  );
-}
-@keyframes shoot {
-  0% {
-    opacity: 0;
-    transform: rotate(var(--angle, 45deg)) translateX(0);
-  }
-  8% {
-    opacity: 1;
-  }
-  55% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: rotate(var(--angle, 45deg)) translateX(var(--travel, 120vmax));
-  }
-}
-
-/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .shooting-star {
-    animation: none;
-    display: none;
-  }
   *,
   *::before,
   *::after {

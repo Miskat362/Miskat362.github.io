@@ -30,34 +30,29 @@ export const about = {
     "I enjoy the full arc of a problem: reading the literature, forming a hypothesis, building models, and shipping something that actually works. My recent research spans network intrusion detection and LLM security, with two papers accepted at ECCT 2026 (Atlantis Press, Springer Nature).",
     "When I'm not training models or reading papers, I'm sharpening fundamentals through competitive programming and building projects that push me into new territory.",
   ],
-  highlights: [
-    { value: '2', label: 'Accepted papers (ECCT 2026)' },
-    { value: '20+', label: 'Public repositories' },
-    { value: 'ML · DL', label: 'Security · NLP focus' },
-  ],
 }
 
-// Grouped skills. Icons are rendered as glowing pills.
+// Grouped skills: ruled glossary rows (category left, stack right).
 export const skills = [
   {
     category: 'Languages',
-    items: ['Python', 'C', 'C++', 'Java', 'Bash', 'LaTeX', 'HTML5', 'CSS3'],
+    items: ['Python', 'C', 'C++', 'Java', 'TypeScript', 'SQL', 'Bash', 'LaTeX', 'HTML5', 'CSS3'],
   },
   {
     category: 'ML & Data Science',
-    items: ['PyTorch', 'TensorFlow', 'scikit-learn', 'NumPy', 'Pandas', 'Matplotlib', 'Plotly', 'OpenCV', 'MLflow'],
+    items: ['PyTorch', 'TensorFlow', 'scikit-learn', 'NumPy', 'Pandas', 'Matplotlib', 'Plotly', 'OpenCV', 'MLflow', 'RAG', 'LLMs', 'Text-to-SQL', 'FastEmbed'],
   },
   {
     category: 'Frameworks & Web',
-    items: ['FastAPI', 'Flask', 'Jinja', 'Streamlit'],
+    items: ['FastAPI', 'Flask', 'Jinja', 'Streamlit', 'React', 'Vite', 'Tailwind CSS', 'Fastify', 'Socket.IO', 'MapLibre GL JS', 'Zustand', 'Recharts', 'Drizzle ORM', 'Zod', 'BullMQ', 'Node.js'],
   },
   {
     category: 'Databases',
-    items: ['MongoDB', 'MySQL', 'SQLite'],
+    items: ['MongoDB', 'MySQL', 'SQLite', 'PostgreSQL', 'PostGIS', 'Redis', 'Qdrant'],
   },
   {
     category: 'DevOps & Cloud',
-    items: ['AWS', 'Docker', 'Git', 'GitHub Actions', 'Anaconda'],
+    items: ['AWS', 'Docker', 'Docker Compose', 'Git', 'GitHub Actions', 'Anaconda', 'Vitest'],
   },
   {
     category: 'Other Tools',
@@ -66,17 +61,40 @@ export const skills = [
 ]
 
 // Featured projects — pulled from real GitHub repos.
-// `images`: local files in /public are yours; loremflickr URLs pull a themed
-// image from the internet. More than one image renders as an auto slideshow.
+// `images`: local files in /public; the first is the card image. More than one
+// image renders as a manual slideshow.
 export const projects = [
+  {
+    title: 'Hyperlocal Dispatch Engine',
+    description:
+      'A race-condition-free delivery dispatch engine: Redis Lua locking, geo-indexed rider matching over PostGIS, BullMQ timeout handling, and a live Dhaka rider simulator.',
+    tags: ['TypeScript', 'Redis', 'PostGIS'],
+    url: 'https://github.com/Miskat362/hyperlocal-dispatch-engine',
+    images: ['/projects/hyperlocal-dispatch-engine.webp'],
+  },
+  {
+    title: 'LabourLaw AI',
+    description:
+      'A zero-hallucination legal assistant for the Bangladesh Labour Act, 2006 — retrieval over 317 sections with verbatim Section and Page citations in English and Bangla.',
+    tags: ['RAG', 'FastAPI', 'Python'],
+    url: 'https://github.com/Miskat362/bd-labour-rag',
+    images: ['/projects/labourlaw-ai.webp'],
+  },
+  {
+    title: 'DataPulse AI',
+    description:
+      'An autonomous analytics agent that turns plain-English questions into read-only SQL, self-corrects on failure, and renders the result as charts with guardrails.',
+    tags: ['Text-to-SQL', 'React', 'LLM'],
+    url: 'https://github.com/Miskat362/sql-analyst-agent',
+    images: ['/projects/datapulse-ai-1.webp', '/projects/datapulse-ai-2.webp'],
+  },
   {
     title: 'Scalable Recommendation Engine',
     description:
       'A recommendation system designed with scalability in mind — collaborative and content-based filtering built to serve results efficiently at scale.',
     tags: ['Python', 'ML', 'Recommenders'],
     url: 'https://github.com/Miskat362/scalable-recomendation-engine',
-    accent: 'cyan',
-    images: ['/Movie-recomendation.jpg'],
+    images: ['/projects/recommendation.svg'],
   },
   {
     title: 'voice2gov',
@@ -84,8 +102,7 @@ export const projects = [
       'A voice-driven model bridging citizens and government services — speech processing meets practical NLP for civic tech.',
     tags: ['Python', 'NLP', 'Speech'],
     url: 'https://github.com/Miskat362/voice2gov-model',
-    accent: 'violet',
-    images: ['/voice2gov-1.jpg', '/voice2gov-2.jpg'],
+    images: ['/projects/voice2gov.svg'],
   },
   {
     title: 'Network Security ML',
@@ -93,8 +110,7 @@ export const projects = [
       'Machine learning applied to network security — detecting anomalies and threats in network traffic using data-driven models.',
     tags: ['Python', 'ML', 'Security'],
     url: 'https://github.com/Miskat362/network-security-ml',
-    accent: 'pink',
-    images: ['/Network-security-1.jpg', '/Network-security-2.jpg'],
+    images: ['/projects/network-security.svg'],
   },
   {
     title: 'Student Performance ML',
@@ -102,8 +118,7 @@ export const projects = [
       'A predictive modeling project analyzing the factors behind student performance, with a full ML pipeline and evaluation.',
     tags: ['Jupyter', 'ML', 'Analytics'],
     url: 'https://github.com/Miskat362/student-performance-ml-project',
-    accent: 'violet',
-    images: ['/Student-performance-1.jpg', '/Student-performance-2.jpg'],
+    images: ['/projects/student-performance.svg'],
   },
   {
     title: 'Farm Management System',
@@ -111,8 +126,7 @@ export const projects = [
       'A comprehensive database management system for agricultural operations, developed as a university project for a DBMS (Database Management System) course.',
     tags: ['SQL', 'UML', 'ERD'],
     url: 'https://github.com/Miskat362/farm-management-system',
-    accent: 'cyan',
-    images: ['/farm-management-system.jpg'],
+    images: ['/projects/farm-management.svg'],
   },
   {
     title: 'Algerian Forest Fire',
@@ -120,8 +134,7 @@ export const projects = [
       'Regression and classification models predicting forest fire risk from meteorological data — practical applied ML.',
     tags: ['Jupyter', 'Regression', 'EDA'],
     url: 'https://github.com/Miskat362/algerian-forest-fire',
-    accent: 'pink',
-    images: ['/algeria-forest-fire.jpg'],
+    images: ['/projects/forest-fire.svg'],
   },
   {
     title: 'School Management System',
@@ -129,8 +142,7 @@ export const projects = [
       'A robust, terminal-based project built in Java using core Object-Oriented Programming (OOP) principles to streamline administrative tasks for educational institutions.',
     tags: ['Java', 'OOP', 'CLI'],
     url: 'https://github.com/Miskat362/SchoolManagementSystem',
-    accent: 'cyan',
-    images: ['/school-management-system.jpg'],
+    images: ['/projects/school-management.svg'],
   },
   {
     title: 'Algorithms 101',
@@ -138,14 +150,13 @@ export const projects = [
       'A curated collection of data structures and algorithms in C++ — the foundation behind competitive programming.',
     tags: ['C++', 'DSA', 'CP'],
     url: 'https://github.com/Miskat362/algorithms101',
-    accent: 'violet',
-    images: ['/algorithms.webp'],
+    images: ['/projects/algorithms.svg'],
   },
 ]
 
 // ─── Research ───────────────────────────────────────────────────────────
 // Your name is auto-bolded in the author list. A trailing '*' marks the
-// corresponding author (rendered as a small superscript). No images here.
+// corresponding author (kept and footnoted in Research). No images here.
 export const research = [
   {
     title:
@@ -239,7 +250,7 @@ export const certificates = [
     issuer: 'ECCT 2026 · Atlantis Press (Springer Nature)',
     category: 'Conference',
     date: 'May 2026',
-    image: '/certificates/400.jpg',
+    image: '/certificates/400.webp',
     description:
       'Certificate of Appreciation for presenting the research paper "Semantic Feature Mapping for Enhanced Cross-Dataset Generalization in Network Intrusion Detection Systems". Focuses on closing dataset generalization gaps in intrusion detection.',
   },
@@ -248,7 +259,7 @@ export const certificates = [
     issuer: 'ECCT 2026 · Atlantis Press (Springer Nature)',
     category: 'Conference',
     date: 'May 2026',
-    image: '/certificates/399.jpg',
+    image: '/certificates/399.webp',
     description:
       'Certificate of Appreciation for presenting the research paper "Risk-Aware Prompt Injection Detection via Safe Abstraction and Generative Augmentation". Focuses on novel defense architectures for LLM prompt injection security.',
   },
@@ -259,7 +270,7 @@ export const certificates = [
     issuer: 'Sheba Platform & SheSTEM',
     category: 'Competitions & Industry',
     date: 'Nov 2025',
-    image: '/certificates/SOLVIO_Top50_Certificate_Team_381.png',
+    image: '/certificates/SOLVIO_Top50_Certificate_Team_381.webp',
     description:
       'Certificate of Excellence awarded to team NextGen NeuraSolve (Team ID: 381) for securing a top 50 national ranking. Recognized for outstanding AI innovation and practical problem-solving in Bangladesh\'s largest AI hackathon.',
   },
@@ -270,7 +281,7 @@ export const certificates = [
     issuer: 'NetCom Learning',
     category: 'Competitions & Industry',
     date: 'Sep 2025',
-    image: '/certificates/Certificate Final.jpg',
+    image: '/certificates/Certificate Final.webp',
     description:
       'Accreditation for successfully completing the Agent X autonomous AI agent development program. Demonstrates practical mastery of agentic automation pipelines and workflow execution.',
   },
@@ -281,7 +292,7 @@ export const certificates = [
     issuer: 'AI CERTs™',
     category: 'Competitions & Industry',
     date: 'Jun 2025',
-    image: '/certificates/Certificate.jpg',
+    image: '/certificates/Certificate.webp',
     description:
       'Globally recognized blockchain-verified credential validating foundational and applied prompt engineering competencies. Covers prompt optimization, systemic framing, and LLM output steering.',
   },
@@ -292,7 +303,7 @@ export const certificates = [
     issuer: 'Cyber Security Club DIU',
     category: 'Competitions & Industry',
     date: 'Oct 2026',
-    image: '/certificates/cyberSec.jpg',
+    image: '/certificates/cyberSec.webp',
     description:
       'Certificate of Participation awarded for successfully completing the seminar on enterprise network architecture, administration protocols, and infrastructure security at Dhaka International University.',
   },
@@ -303,7 +314,7 @@ export const certificates = [
     issuer: 'Anthropic',
     category: 'Anthropic',
     date: '2025',
-    image: '/certificates/claude-101.jpg',
+    image: '/certificates/claude-101.webp',
     description:
       'Certificate of Completion covering terminal-first agentic coding workflows with Claude Code. Focuses on accelerated codebase comprehension, automated edits, and command orchestration.',
   },
@@ -312,7 +323,7 @@ export const certificates = [
     issuer: 'Anthropic',
     category: 'Anthropic',
     date: '2025',
-    image: '/certificates/claude-agent-skills.jpg',
+    image: '/certificates/claude-agent-skills.webp',
     description:
       'Covers the principles of extending Claude agents using custom tools and standardized agent skills. Teaches modular system prompt authoring and reproducible tool integration.',
   },
@@ -321,7 +332,7 @@ export const certificates = [
     issuer: 'Anthropic',
     category: 'Anthropic',
     date: '2025',
-    image: '/certificates/claude-subagents.jpg',
+    image: '/certificates/claude-subagents.webp',
     description:
       'Comprehensive study of multi-agent architectures, specialized subagent dispatching, and task delegation. Focuses on isolating context windows to solve complex multi-step problems.',
   },
@@ -330,7 +341,7 @@ export const certificates = [
     issuer: 'Anthropic',
     category: 'Anthropic',
     date: '2025',
-    image: '/certificates/claude-enterprise.jpg',
+    image: '/certificates/claude-enterprise.webp',
     description:
       'Validates proficiency in deploying enterprise Claude workspaces with stringent data governance, safety boundaries, and organizational access controls.',
   },
@@ -339,7 +350,7 @@ export const certificates = [
     issuer: 'Anthropic · UCC · HEA',
     category: 'Anthropic',
     date: '2025',
-    image: '/certificates/claude-ai-for-students.jpg',
+    image: '/certificates/claude-ai-for-students.webp',
     description:
       'Foundational certification covering responsible AI usage, generative model limitations, and effective academic prompting techniques.',
   },
@@ -350,7 +361,7 @@ export const certificates = [
     issuer: 'Microsoft',
     category: 'Microsoft',
     date: 'Jun 2025',
-    image: '/certificates/1_page-0010.jpg',
+    image: '/certificates/1_page-0010.webp',
     description:
       'Introduces core architecture, data security frameworks, and everyday productivity scenarios enabled by Microsoft 365 Copilot.',
   },
@@ -359,7 +370,7 @@ export const certificates = [
     issuer: 'Microsoft',
     category: 'Microsoft',
     date: 'Jun 2025',
-    image: '/certificates/1_page-0002.jpg',
+    image: '/certificates/1_page-0002.webp',
     description:
       'Deep dive into Copilot integrations across Word, Excel, PowerPoint, and Teams to supercharge office workflows.',
   },
@@ -368,7 +379,7 @@ export const certificates = [
     issuer: 'Microsoft',
     category: 'Microsoft',
     date: 'Jun 2025',
-    image: '/certificates/1_page-0003.jpg',
+    image: '/certificates/1_page-0003.webp',
     description:
       'Covers cross-app business intelligence, contextual organizational graphs, and automated synthesis across enterprise assets.',
   },
@@ -377,7 +388,7 @@ export const certificates = [
     issuer: 'Microsoft',
     category: 'Microsoft',
     date: 'Jun 2025',
-    image: '/certificates/1_page-0001.jpg',
+    image: '/certificates/1_page-0001.webp',
     description:
       'Hands-on techniques for crafting robust prompts with explicit goals, context, expectations, and source references.',
   },
@@ -386,7 +397,7 @@ export const certificates = [
     issuer: 'Microsoft',
     category: 'Microsoft',
     date: 'Jun 2025',
-    image: '/certificates/1_page-0012.jpg',
+    image: '/certificates/1_page-0012.webp',
     description:
       'Milestone trophy credential earned for demonstrating practical mastery in prompt design and conversational steerability.',
   },
@@ -395,7 +406,7 @@ export const certificates = [
     issuer: 'Microsoft',
     category: 'Microsoft',
     date: 'Jun 2025',
-    image: '/certificates/1_page-0006.jpg',
+    image: '/certificates/1_page-0006.webp',
     description:
       'Techniques for ideating, structuring, and drafting complex documents and slide decks from scratch with AI assistance.',
   },
@@ -404,7 +415,7 @@ export const certificates = [
     issuer: 'Microsoft',
     category: 'Microsoft',
     date: 'Jun 2025',
-    image: '/certificates/1_page-0005.jpg',
+    image: '/certificates/1_page-0005.webp',
     description:
       'Extracting essential decisions, action items, and executive summaries from dense meeting transcripts and document libraries.',
   },
@@ -413,7 +424,7 @@ export const certificates = [
     issuer: 'Microsoft',
     category: 'Microsoft',
     date: 'Jun 2025',
-    image: '/certificates/1_page-0007.jpg',
+    image: '/certificates/1_page-0007.webp',
     description:
       'Refining written communications by adjusting tone, restructuring tables, and converting unstructured notes into polished reports.',
   },
@@ -422,7 +433,7 @@ export const certificates = [
     issuer: 'Microsoft',
     category: 'Microsoft',
     date: 'Jun 2025',
-    image: '/certificates/1_page-0009.jpg',
+    image: '/certificates/1_page-0009.webp',
     description:
       'Querying and synthesizing insights across corporate emails, chats, and internal documentation using natural language queries.',
   },
@@ -431,7 +442,7 @@ export const certificates = [
     issuer: 'Microsoft',
     category: 'Microsoft',
     date: 'Jun 2025',
-    image: '/certificates/1_page-0004.jpg',
+    image: '/certificates/1_page-0004.webp',
     description:
       'Exploring Copilot extensibility, Graph connectors, and custom plugins to integrate proprietary business systems.',
   },
@@ -440,20 +451,19 @@ export const certificates = [
     issuer: 'Microsoft',
     category: 'Microsoft',
     date: 'Jun 2025',
-    image: '/certificates/1_page-0011.jpg',
+    image: '/certificates/1_page-0011.webp',
     description:
       'Leveraging AI capabilities to maximize social impact, automate donor outreach, and streamline mission-critical operations.',
   },
 ]
 
-export const nav = [
-  { label: 'Home', href: '#home' },
-  { label: 'About', href: '#about' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Research', href: '#research' },
-  { label: 'Certificates', href: '#certificates' },
-  { label: 'Journey', href: '#journey' },
-  { label: 'Education', href: '#education' },
-  { label: 'Contact', href: '#contact' },
+// About facts list. Counts are derived from the data above so they stay in
+// sync when papers, projects or certificates are added. "Public repositories"
+// is the one hand-kept figure — it counts the GitHub account, not this file.
+export const highlights = [
+  { value: String(research.length), label: 'Accepted papers (ECCT 2026)' },
+  { value: '35+', label: 'Public repositories' },
+  { value: String(projects.length), label: 'Featured projects' },
+  { value: String(certificates.length), label: 'Certificates' },
+  { value: 'Security · NLP', label: 'Research focus' },
 ]

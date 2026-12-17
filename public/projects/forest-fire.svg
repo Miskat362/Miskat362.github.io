@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Row of pine trees in outline with a flame burning between them">
+  <rect width="1600" height="1000" fill="#FCFAF5"/>
+
+  <g transform="translate(836 600) scale(1.45) translate(-836 -600) translate(0 -85)">
+  <g stroke="#1A1A17" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M 520 470 L 465 610 L 495 610 L 420 730 L 620 730 L 545 610 L 575 610 Z"/>
+    <line x1="520" y1="730" x2="520" y2="775"/>
+
+    <path d="M 760 530 L 715 645 L 740 645 L 680 750 L 840 750 L 780 645 L 805 645 Z"/>
+    <line x1="760" y1="750" x2="760" y2="790"/>
+
+    <path d="M 985 440 L 930 590 L 960 590 L 885 720 L 1085 720 L 1010 590 L 1040 590 Z"/>
+    <line x1="985" y1="720" x2="985" y2="765"/>
+
+    <path d="M 1185 555 L 1145 660 L 1168 660 L 1118 755 L 1252 755 L 1202 660 L 1225 660 Z"/>
+    <line x1="1185" y1="755" x2="1185" y2="790"/>
+  </g>
+
+  <path transform="translate(0 58)" d="M 985 322 C 998 348 1006 361 1006 375 C 1006 394 997 408 985 408 C 973 408 964 394 964 375 C 964 361 972 348 985 322 Z" fill="#A63A24"/>
+  </g>
+</svg>

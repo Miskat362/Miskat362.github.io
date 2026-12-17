@@ -1,114 +1,120 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { profile, socials } from '../data/content'
-import { SocialIcon, ArrowUpRight } from './Icons'
+import { ArrowUpRight } from './Icons'
 
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.12, delayChildren: 0.2 } },
-}
-const item = {
-  hidden: { opacity: 0, y: 28 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: 'easeOut' } },
-}
+const EASE = [0.2, 0.6, 0.2, 1]
 
 export default function Hero() {
+  const reduce = useReducedMotion()
+
+  // One authored entrance for the masthead. Nothing loops.
+  const rise = (delay) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 10 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.7, ease: EASE, delay },
+        }
+
+  const contactLinks = socials.filter((s) => s.icon !== 'phone')
+
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center justify-center px-6 pt-24"
+      className="mx-auto flex min-h-[88vh] w-full max-w-[1120px] items-center px-5 pb-14 pt-24 sm:px-8 md:min-h-screen md:pt-28"
     >
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="mx-auto max-w-4xl text-center"
-      >
-        <motion.div variants={item} className="mb-6 flex justify-center">
-          <span className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-sm text-mist/80">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-galaxy-cyan opacity-75" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-galaxy-cyan" />
-            </span>
+      <div className="grid w-full items-start gap-12 md:grid-cols-12 md:gap-8">
+        <div className="md:col-span-7">
+          <motion.p {...rise(0)} className="meta">
             {profile.status}
-          </span>
-        </motion.div>
+          </motion.p>
 
-        <motion.p variants={item} className="mb-4 font-mono text-sm uppercase tracking-[0.4em] text-galaxy-cyan/90">
-          Hi, I'm {profile.name}
-        </motion.p>
-
-        <motion.h1
-          variants={item}
-          className="font-display text-5xl font-extrabold leading-[1.05] tracking-tight text-white sm:text-6xl md:text-7xl"
-        >
-          <span className="text-gradient animate-gradient-shift">{profile.role}</span>
-        </motion.h1>
-
-        <motion.p
-          variants={item}
-          className="mx-auto mt-8 max-w-2xl text-balance text-lg text-mist/70 md:text-xl"
-        >
-          {profile.tagline}
-        </motion.p>
-
-        <motion.div variants={item} className="mt-10 flex flex-wrap items-center justify-center gap-4">
-          <a
-            href="#projects"
-            className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-galaxy-violet to-galaxy-cyan px-7 py-3.5 font-semibold text-white shadow-glow transition-transform hover:scale-105"
+          <motion.h1
+            {...rise(0.06)}
+            className="mt-5 text-[clamp(3rem,7vw,5.5rem)] text-ink"
           >
-            View my work
-            <ArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" width={18} height={18} />
-          </a>
-          {profile.resumeUrl && (
-            <a
-              href={profile.resumeUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full glass px-7 py-3.5 font-semibold text-ink transition-colors hover:bg-ink/10"
-            >
-              Download Resume
-            </a>
-          )}
-          <a
-            href="#contact"
-            className="inline-flex items-center gap-2 rounded-full glass px-7 py-3.5 font-semibold text-ink transition-colors hover:bg-ink/10"
+            {profile.name}
+          </motion.h1>
+
+          <motion.p
+            {...rise(0.12)}
+            className="mt-4 text-[1.25rem] font-medium leading-snug text-ink"
           >
-            Get in touch
-          </a>
-        </motion.div>
+            {profile.role}
+          </motion.p>
 
-        <motion.div variants={item} className="mt-12 flex items-center justify-center gap-3">
-          {socials.map((s) => (
+          <motion.p
+            {...rise(0.18)}
+            className="measure mt-5 text-[1.0625rem] leading-relaxed text-ink-secondary"
+          >
+            {profile.tagline}
+          </motion.p>
+
+          <motion.div {...rise(0.24)} className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
             <a
-              key={s.label}
-              href={s.url}
-              target="_blank"
-              rel="noreferrer"
-              aria-label={s.label}
-              title={`${s.label} · ${s.handle}`}
-              className="grid h-11 w-11 place-items-center rounded-xl glass text-mist/70 transition-all hover:scale-110 hover:text-galaxy-cyan hover:shadow-glow-cyan"
+              href="#projects"
+              className="group inline-flex items-center gap-2 bg-ink px-5 py-3 text-sm font-medium text-paper transition-colors duration-150 hover:bg-ink-secondary"
             >
-              <SocialIcon name={s.icon} />
+              View projects
+              <ArrowUpRight
+                width={15}
+                height={15}
+                className="transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
             </a>
-          ))}
-        </motion.div>
-      </motion.div>
+            {profile.resumeUrl && (
+              <a
+                href={profile.resumeUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="group inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-ink underline decoration-rule decoration-1 underline-offset-4 transition-colors duration-150 hover:decoration-accent"
+              >
+                Download resume
+                <ArrowUpRight
+                  width={15}
+                  height={15}
+                  className="transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                />
+              </a>
+            )}
+          </motion.div>
 
-      {/* Scroll cue */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
-      >
-        <div className="flex h-10 w-6 items-start justify-center rounded-full border-2 border-ink/20 p-1.5">
-          <motion.span
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity }}
-            className="h-1.5 w-1.5 rounded-full bg-galaxy-cyan"
-          />
+          <motion.div {...rise(0.3)} className="mt-10 border-t border-rule pt-5">
+            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
+              {contactLinks.map((s) => (
+                <li key={s.label}>
+                  <a
+                    href={s.url}
+                    target={s.url.startsWith('mailto:') ? undefined : '_blank'}
+                    rel="noreferrer"
+                    className="inline-flex items-center py-3 -my-3 text-sm text-ink-muted transition-colors duration-150 hover:text-ink"
+                  >
+                    {s.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
         </div>
-      </motion.div>
+
+        <motion.figure {...rise(0.1)} className="md:col-span-4 md:col-start-9">
+          <img
+            src="/profile.webp"
+            alt={`Portrait of ${profile.name}`}
+            className="aspect-[4/5] w-full border border-rule object-cover"
+          />
+          <figcaption className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <span className="meta">{profile.location}</span>
+            <a
+              href={`mailto:${profile.email}`}
+              className="meta transition-colors duration-150 hover:text-ink"
+            >
+              {profile.email}
+            </a>
+          </figcaption>
+        </motion.figure>
+      </div>
     </section>
   )
 }

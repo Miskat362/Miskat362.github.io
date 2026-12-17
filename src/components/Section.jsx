@@ -1,27 +1,22 @@
-import { motion } from 'framer-motion'
-
-// Reusable animated section wrapper with a scroll-reveal.
-export default function Section({ id, eyebrow, title, children, className = '' }) {
+// Section primitive: hairline, serif title, generous air.
+// No eyebrow, no numbered kicker, no reveal animation of its own.
+export default function Section({ id, title, children, className = '' }) {
   return (
-    <section id={id} className={`relative mx-auto w-full max-w-6xl px-6 py-24 md:py-32 ${className}`}>
-      {(eyebrow || title) && (
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.6, ease: 'easeOut' }}
-          className="mb-14 text-center"
-        >
-          {eyebrow && (
-            <p className="mb-3 font-mono text-sm uppercase tracking-[0.3em] text-galaxy-cyan/80">
-              {eyebrow}
-            </p>
-          )}
-          {title && <h2 className="section-heading text-ink">{title}</h2>}
-          <div className="mx-auto mt-6 h-px w-24 bg-gradient-to-r from-transparent via-galaxy-pink to-transparent" />
-        </motion.div>
+    <section
+      id={id}
+      className={`relative mx-auto w-full max-w-[1120px] px-5 py-14 sm:px-8 md:py-20 lg:py-24 ${className}`}
+    >
+      {title && (
+        <div className="border-t border-rule pt-6 md:pt-8">
+          <h2
+            tabIndex={-1}
+            className="section-heading text-[clamp(1.875rem,3.2vw,2.75rem)] text-ink focus:outline-none"
+          >
+            {title}
+          </h2>
+        </div>
       )}
-      {children}
+      <div className={title ? 'mt-10 md:mt-14' : ''}>{children}</div>
     </section>
   )
 }

@@ -1,24 +1,35 @@
 import { profile } from '../data/content'
+import { ArrowUp } from './Icons'
 
+// Footer: copyright and the way back to the top.
 export default function Footer() {
   return (
-    <footer className="relative border-t border-line/5 px-6 py-10">
-      {/* Solid ground so the fixed galaxy doesn't peek through below the page.
-          Fades in from the top for a clean transition, opaque at the bottom. */}
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 -top-24"
-        style={{
-          background:
-            'linear-gradient(to bottom, transparent, var(--page-bg) 60%, var(--page-bg))',
-        }}
-      />
-      <div className="relative mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-mist/50 sm:flex-row">
+    <footer className="border-t border-rule">
+      <div className="mx-auto flex w-full max-w-[1120px] flex-col gap-3 px-5 py-8 text-[13px] text-ink-muted sm:flex-row sm:items-baseline sm:justify-between sm:gap-8 sm:px-8">
         <p>
-          © {new Date().getFullYear()} {profile.name}. Crafted among the stars.
+          © {new Date().getFullYear()} {profile.name}
         </p>
-        <p className="font-mono">
-          Built with ☕ X ❤️ using React · Vite · Framer Motion
-        </p>
+        <a
+          href="#home"
+          onClick={(e) => {
+            e.preventDefault()
+            window.scrollTo({
+              top: 0,
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)')
+                .matches
+                ? 'auto'
+                : 'smooth',
+            })
+          }}
+          className="group inline-flex min-h-[44px] items-center gap-1.5 transition-colors duration-150 hover:text-ink"
+        >
+          Back to top
+          <ArrowUp
+            width={13}
+            height={13}
+            className="transition-transform duration-150 group-hover:-translate-y-0.5"
+          />
+        </a>
       </div>
     </footer>
   )

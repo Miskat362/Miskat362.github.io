@@ -1,7 +1,5 @@
 import { useState, useEffect } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
-import GalaxyBackground from './components/GalaxyBackground'
-import ShootingStars from './components/ShootingStars'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -14,6 +12,10 @@ import Experience from './components/Experience'
 import Education from './components/Education'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export default function App() {
   const { scrollYProgress } = useScroll()
@@ -48,6 +50,31 @@ export default function App() {
     }
   }, [])
 
+  // Route title: the archive is its own page, not just a view.
+  useEffect(() => {
+    document.title =
+      view === 'certificates'
+        ? 'Certificates — Miskat Ahmmed'
+        : 'Miskat Ahmmed — Researcher & AI/ML Engineer'
+  }, [view])
+
+  // Landing on a section URL (/#projects) should open at that section.
+  // Waits for fonts so the target's offset is the final one.
+  useEffect(() => {
+    const hash = window.location.hash
+    if (!hash || hash.startsWith('#/')) return
+    let cancelled = false
+    const jump = () => {
+      if (cancelled) return
+      const el = document.querySelector(hash)
+      if (el) el.scrollIntoView({ behavior: 'instant', block: 'start' })
+    }
+    document.fonts.ready.then(() => requestAnimationFrame(jump))
+    return () => {
+      cancelled = true
+    }
+  }, [view])
+
   // Handle navbar link clicks across views
   const handleNavigate = (href) => {
     if (view === 'certificates') {
@@ -56,19 +83,29 @@ export default function App() {
       setTimeout(() => {
         const el = document.querySelector(href)
         if (el) {
-          el.scrollIntoView({ behavior: 'smooth' })
+          el.scrollIntoView({
+            behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+          })
         } else if (href === '#home') {
-          window.scrollTo({ top: 0, behavior: 'smooth' })
+          window.scrollTo({
+            top: 0,
+            behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+          })
         }
       }, 50)
     } else {
       if (href === '#home') {
-        window.scrollTo({ top: 0, behavior: 'smooth' })
+        window.scrollTo({
+          top: 0,
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        })
         history.replaceState(null, null, ' ')
       } else {
         const el = document.querySelector(href)
         if (el) {
-          el.scrollIntoView({ behavior: 'smooth' })
+          el.scrollIntoView({
+            behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+          })
           window.location.hash = href
         }
       }
@@ -86,19 +123,42 @@ export default function App() {
     setTimeout(() => {
       const el = document.querySelector('#certificates')
       if (el) {
-        el.scrollIntoView({ behavior: 'smooth' })
+        el.scrollIntoView({
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        })
+        const heading = el.querySelector('h2')
+        if (heading instanceof HTMLElement) {
+          heading.focus({ preventScroll: true })
+        }
       }
     }, 50)
   }
 
+  const skipToContent = (e) => {
+    e.preventDefault()
+    const main = document.getElementById('main')
+    if (!main) return
+    main.focus({ preventScroll: true })
+    main.scrollIntoView({
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      block: 'start',
+    })
+  }
+
   return (
     <>
-      <GalaxyBackground />
+      <a
+        href="#main"
+        onClick={skipToContent}
+        className="fixed left-4 top-4 z-[70] -translate-y-24 bg-paper px-4 py-2.5 text-sm font-medium text-ink focus:translate-y-0 focus:outline focus:outline-1 focus:outline-ink"
+      >
+        Skip to content
+      </a>
 
-      {/* Scroll progress bar */}
+      {/* Reading progress: one hairline, no gradient. */}
       <motion.div
         style={{ scaleX }}
-        className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-gradient-to-r from-galaxy-cyan via-galaxy-pink to-galaxy-violet"
+        className="fixed inset-x-0 top-0 z-[60] h-px origin-left bg-ink"
       />
 
       <Navbar
@@ -110,7 +170,7 @@ export default function App() {
         <CertificatesPage onBack={backToHome} />
       ) : (
         <>
-          <main className="relative z-10">
+          <main id="main" tabIndex={-1} className="relative z-10 focus:outline-none">
             <Hero />
             <About />
             <Skills />
@@ -124,9 +184,6 @@ export default function App() {
           <Footer />
         </>
       )}
-
-      {/* Foreground shooting stars — streak over the content, clicks pass through */}
-      <ShootingStars count={10} />
     </>
   )
 }

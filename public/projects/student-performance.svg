@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Scatter plot of data points with a rising trend line in seal red">
+  <rect width="1600" height="1000" fill="#FCFAF5"/>
+
+  <g stroke="#1A1A17" stroke-width="2" opacity="0.16">
+    <line x1="300" y1="660" x2="1340" y2="660"/>
+    <line x1="300" y1="520" x2="1340" y2="520"/>
+    <line x1="300" y1="380" x2="1340" y2="380"/>
+  </g>
+
+  <g stroke="#1A1A17" stroke-width="4" opacity="0.55" stroke-linecap="round">
+    <line x1="300" y1="800" x2="1340" y2="800"/>
+    <line x1="300" y1="800" x2="300" y2="260"/>
+  </g>
+
+  <g fill="#1A1A17" opacity="0.85">
+    <circle cx="360" cy="730" r="9"/>
+    <circle cx="420" cy="700" r="9"/>
+    <circle cx="470" cy="745" r="9"/>
+    <circle cx="520" cy="655" r="9"/>
+    <circle cx="580" cy="690" r="9"/>
+    <circle cx="640" cy="610" r="9"/>
+    <circle cx="700" cy="648" r="9"/>
+    <circle cx="760" cy="560" r="9"/>
+    <circle cx="820" cy="602" r="9"/>
+    <circle cx="880" cy="520" r="9"/>
+    <circle cx="940" cy="556" r="9"/>
+    <circle cx="1000" cy="470" r="9"/>
+    <circle cx="1060" cy="500" r="9"/>
+    <circle cx="1120" cy="430" r="9"/>
+    <circle cx="1180" cy="458" r="9"/>
+    <circle cx="1240" cy="380" r="9"/>
+  </g>
+
+  <line x1="330" y1="752" x2="1300" y2="330" stroke="#A63A24" stroke-width="6" stroke-linecap="round"/>
+</svg>

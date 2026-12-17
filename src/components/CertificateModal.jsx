@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 
 export default function CertificateModal({
   activeCert,
@@ -9,35 +9,88 @@ export default function CertificateModal({
   onClose,
   onPrev,
   onNext,
+  returnFocusRef,
 }) {
   const [mounted, setMounted] = useState(false)
+  const reduce = useReducedMotion()
+  const dialogRef = useRef(null)
+  const handlers = useRef({ onClose, onPrev, onNext })
+  handlers.current = { onClose, onPrev, onNext }
 
   useEffect(() => {
     setMounted(true)
   }, [])
 
+  const open = Boolean(activeCert)
+
+  // Keyboard access: arrows / Escape, focus moves into the dialog on open,
+  // Tab stays inside it, and focus returns to the card that opened it.
   useEffect(() => {
-    if (!activeCert) return
+    if (!open) return
+
+    const previous = document.activeElement
+    dialogRef.current?.focus()
 
     const handleKeyDown = (e) => {
       if (e.key === 'Escape') {
-        onClose()
-      } else if (e.key === 'ArrowRight') {
-        onNext()
-      } else if (e.key === 'ArrowLeft') {
-        onPrev()
+        handlers.current.onClose()
+        return
+      }
+      if (e.key === 'ArrowRight') {
+        handlers.current.onNext()
+        return
+      }
+      if (e.key === 'ArrowLeft') {
+        handlers.current.onPrev()
+        return
+      }
+      if (e.key !== 'Tab') return
+
+      const root = dialogRef.current
+      if (!root) return
+      const focusable = Array.from(
+        root.querySelectorAll(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => el.getClientRects().length > 0)
+      if (focusable.length === 0) {
+        e.preventDefault()
+        return
+      }
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      const active = document.activeElement
+
+      if (e.shiftKey) {
+        if (active === first || active === root || !root.contains(active)) {
+          e.preventDefault()
+          last.focus()
+        }
+      } else if (active === last || !root.contains(active)) {
+        e.preventDefault()
+        first.focus()
       }
     }
 
     const originalOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
 
+    // Keep the dimmed page out of the accessibility tree while the dialog is
+    // open. The dialog is portalled to <body>, outside #root.
+    const appRoot = document.getElementById('root')
+    if (appRoot) appRoot.inert = true
+
     window.addEventListener('keydown', handleKeyDown)
+
     return () => {
       window.removeEventListener('keydown', handleKeyDown)
       document.body.style.overflow = originalOverflow
+      if (appRoot) appRoot.inert = false
+      const target = returnFocusRef?.current || previous
+      if (target instanceof HTMLElement && target.isConnected) target.focus()
     }
-  }, [activeCert, onClose, onPrev, onNext])
+  }, [open, returnFocusRef])
 
   if (!mounted) return null
 
@@ -47,27 +100,37 @@ export default function CertificateModal({
       {activeCert && (
         <motion.div
           key="certificate-modal-overlay"
-          initial={{ opacity: 0 }}
+          initial={reduce ? { opacity: 1 } : { opacity: 0 }}
           animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          exit={{ opacity: 0, transition: { duration: reduce ? 0 : 0.18 } }}
           onClick={onClose}
-          className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/85 p-4 pt-20 pb-6 sm:p-6 sm:pt-24 backdrop-blur-md"
+          className="fixed inset-0 z-[1000] flex items-center justify-center bg-ink/75 p-4 pb-6 pt-20 sm:p-6 sm:pt-24"
         >
           <motion.div
-            initial={{ scale: 0.9, opacity: 0, y: 20 }}
-            animate={{ scale: 1, opacity: 1, y: 0 }}
-            exit={{ scale: 0.9, opacity: 0, y: 20 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 280 }}
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="certificate-modal-title"
+            aria-describedby="certificate-modal-description"
+            tabIndex={-1}
+            initial={reduce ? false : { scale: 0.98, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={
+              reduce
+                ? { opacity: 0, transition: { duration: 0 } }
+                : { scale: 0.98, opacity: 0 }
+            }
+            transition={{ duration: reduce ? 0 : 0.18, ease: [0.2, 0.6, 0.2, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-3xl glass glow-border bg-[#0a0418]/95 p-5 shadow-2xl sm:p-6"
+            className="relative flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden border border-rule bg-paper p-5 focus:outline-none sm:p-6"
           >
             {/* Modal header with category, counter & navigation */}
-            <div className="mb-4 flex items-center justify-between gap-4 border-b border-line/10 pb-3">
-              <div className="flex items-center gap-3">
-                <span className="rounded-full border border-galaxy-cyan/40 bg-galaxy-cyan/10 px-3 py-1 font-mono text-xs text-galaxy-cyan">
+            <div className="mb-4 flex items-center justify-between gap-3 border-b border-rule pb-3">
+              <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+                <span className="max-w-[9.5rem] border border-rule px-2.5 py-1 text-xs leading-snug text-ink-muted sm:max-w-none">
                   {activeCert.category}
                 </span>
-                <span className="font-mono text-xs text-mist/60">
+                <span className="meta shrink-0 whitespace-nowrap">
                   {activeCertIndex + 1} of {totalCerts}
                 </span>
               </div>
@@ -78,7 +141,8 @@ export default function CertificateModal({
                   type="button"
                   onClick={onPrev}
                   title="Previous"
-                  className="grid h-9 w-9 place-items-center rounded-full glass hover:bg-ink/10 text-mist/80 hover:text-white transition"
+                  aria-label="Previous certificate"
+                  className="grid h-11 w-11 place-items-center border border-rule text-ink-muted transition-colors hover:border-ink hover:text-ink sm:h-8 sm:w-8"
                 >
                   <svg
                     className="h-4 w-4"
@@ -100,7 +164,8 @@ export default function CertificateModal({
                   type="button"
                   onClick={onNext}
                   title="Next"
-                  className="grid h-9 w-9 place-items-center rounded-full glass hover:bg-ink/10 text-mist/80 hover:text-white transition"
+                  aria-label="Next certificate"
+                  className="grid h-11 w-11 place-items-center border border-rule text-ink-muted transition-colors hover:border-ink hover:text-ink sm:h-8 sm:w-8"
                 >
                   <svg
                     className="h-4 w-4"
@@ -122,7 +187,8 @@ export default function CertificateModal({
                   type="button"
                   onClick={onClose}
                   title="Close"
-                  className="grid h-9 w-9 place-items-center rounded-full glass hover:bg-rose-500/20 text-mist/80 hover:text-rose-400 transition"
+                  aria-label="Close certificate preview"
+                  className="grid h-11 w-11 place-items-center border border-rule text-ink-muted transition-colors hover:border-ink hover:text-ink sm:h-8 sm:w-8"
                 >
                   <svg
                     className="h-4 w-4"
@@ -142,42 +208,44 @@ export default function CertificateModal({
             </div>
 
             {/* Modal image preview */}
-            <div className="relative flex flex-1 items-center justify-center overflow-hidden rounded-2xl bg-black/60 p-2 border border-line/10">
+            <div className="relative flex flex-1 items-center justify-center overflow-hidden border border-rule bg-paper-sunken p-2">
               <img
                 src={activeCert.image}
-                alt={activeCert.title}
-                className="max-h-[54vh] w-auto max-w-full rounded-lg object-contain shadow-2xl"
+                alt={`Certificate: ${activeCert.title}`}
+                className="max-h-[54vh] w-auto max-w-full object-contain"
               />
             </div>
 
             {/* Modal details footer */}
             <div className="mt-4 flex flex-col gap-2">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h4 className="font-display text-lg font-bold text-ink">
+                <h2
+                  id="certificate-modal-title"
+                  className="font-display text-lg font-medium leading-snug text-ink"
+                >
                   {activeCert.title}
-                </h4>
+                </h2>
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-xs text-galaxy-cyan">
-                    {activeCert.issuer}
-                  </span>
+                  <span className="text-xs text-ink-muted">{activeCert.issuer}</span>
                   {activeCert.date && (
-                    <span className="font-mono text-xs text-mist/50">
-                      {activeCert.date}
-                    </span>
+                    <span className="meta">{activeCert.date}</span>
                   )}
                 </div>
               </div>
 
-              <p className="text-sm leading-relaxed text-mist/80">
+              <p
+                id="certificate-modal-description"
+                className="text-sm leading-relaxed text-ink-secondary"
+              >
                 {activeCert.description}
               </p>
 
-              <div className="mt-2 flex items-center justify-end border-t border-line/10 pt-2.5">
+              <div className="mt-2 flex items-center justify-end border-t border-rule pt-2.5">
                 <a
                   href={activeCert.image}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full glass px-3.5 py-1.5 font-mono text-xs text-galaxy-cyan hover:bg-galaxy-cyan/10 transition"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 border border-rule px-3.5 py-2 text-xs font-medium text-ink transition-colors hover:border-ink sm:min-h-0 sm:py-1.5"
                 >
                   Open original image
                   <svg

@@ -1,14 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <defs>
-    <radialGradient id="g" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#22d3ee"/>
-      <stop offset="60%" stop-color="#7c3aed"/>
-      <stop offset="100%" stop-color="#05010f"/>
-    </radialGradient>
-  </defs>
-  <rect width="32" height="32" rx="8" fill="#05010f"/>
-  <circle cx="16" cy="16" r="10" fill="url(#g)"/>
-  <circle cx="16" cy="16" r="13" fill="none" stroke="#e879f9" stroke-width="1" opacity="0.6" transform="rotate(-20 16 16)" stroke-dasharray="2 3"/>
-  <circle cx="26" cy="10" r="1.4" fill="#e9d5ff"/>
-  <circle cx="6" cy="22" r="1" fill="#e9d5ff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="2.5" y="2.5" width="59" height="59" rx="11" fill="#F7F4EE" stroke="#1A1A17" stroke-width="3"/>
+  <text x="26" y="46" text-anchor="middle" font-family="Georgia, 'Times New Roman', 'DejaVu Serif', serif" font-size="41" fill="#1A1A17">M</text>
+  <circle cx="48" cy="44" r="4.5" fill="#A63A24"/>
 </svg>

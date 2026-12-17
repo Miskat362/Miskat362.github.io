@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Three relational tables linked by connector lines">
+  <rect width="1600" height="1000" fill="#FCFAF5"/>
+
+  <g stroke="#1A1A17" stroke-width="3" opacity="0.45" fill="none">
+    <polyline points="470,460 470,530 720,530 720,600"/>
+    <polyline points="1130,460 1130,530 880,530 880,600"/>
+    <circle cx="470" cy="530" r="6"/>
+    <circle cx="1130" cy="530" r="6"/>
+  </g>
+
+  <g stroke="#1A1A17" stroke-width="4" fill="none" stroke-linejoin="round">
+    <rect x="300" y="250" width="340" height="210" rx="10"/>
+    <line x1="300" y1="312" x2="640" y2="312"/>
+    <line x1="300" y1="366" x2="640" y2="366"/>
+    <line x1="300" y1="420" x2="640" y2="420"/>
+
+    <rect x="960" y="250" width="340" height="210" rx="10"/>
+    <line x1="960" y1="312" x2="1300" y2="312"/>
+    <line x1="960" y1="366" x2="1300" y2="366"/>
+    <line x1="960" y1="420" x2="1300" y2="420"/>
+
+    <rect x="630" y="600" width="340" height="210" rx="10"/>
+    <line x1="630" y1="662" x2="970" y2="662"/>
+    <line x1="630" y1="716" x2="970" y2="716"/>
+    <line x1="630" y1="770" x2="970" y2="770"/>
+  </g>
+
+  <g fill="#A63A24">
+    <circle cx="330" cy="338" r="7"/>
+    <circle cx="990" cy="338" r="7"/>
+    <circle cx="660" cy="688" r="7"/>
+  </g>
+</svg>
