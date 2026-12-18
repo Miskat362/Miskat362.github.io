@@ -18,7 +18,11 @@ export default function CertificateCard({
           src={cert.image}
           alt={`Certificate: ${cert.title}${cert.issuer ? ` — ${cert.issuer}` : ''}`}
           loading="lazy"
-          className="aspect-[4/3] w-full object-cover object-center"
+          className={`aspect-[4/3] w-full object-center ${
+            cert.imageFit === 'contain'
+              ? 'bg-white object-contain'
+              : 'object-cover'
+          }`}
         />
       </div>
 

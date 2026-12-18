@@ -355,7 +355,19 @@ export const certificates = [
       'Foundational certification covering responsible AI usage, generative model limitations, and effective academic prompting techniques.',
   },
 
-  // ── 6. Microsoft ────────────────────────────────────────────
+  // ── 6. Kaggle ───────────────────────────────────────────────
+  {
+    title: 'Intro to Machine Learning',
+    issuer: 'Kaggle',
+    category: 'Kaggle',
+    date: 'Oct 2026',
+    image: '/certificates/kaggle-Intro-to-Machine-Learning.webp',
+    imageFit: 'contain',
+    description:
+      'Certificate of Completion for Kaggle\'s Intro to Machine Learning course. Covers core supervised learning workflows, model validation, decision trees, random forests, and submitting predictions to Kaggle competitions.',
+  },
+
+  // ── 7. Microsoft ────────────────────────────────────────────
   {
     title: 'Get Started with Microsoft 365 Copilot',
     issuer: 'Microsoft',

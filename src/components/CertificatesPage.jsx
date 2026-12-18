@@ -87,7 +87,7 @@ export default function CertificatesPage({ onBack }) {
             Complete record of conference presentations, hackathons, and
             specialized training — including ECCT 2026, Sheba Platform &amp;
             SheSTEM, NetCom Learning, AI CERTs, Cyber Security Club DIU,
-            Anthropic, and Microsoft.
+            Anthropic, Kaggle, and Microsoft.
           </p>
         </header>
 

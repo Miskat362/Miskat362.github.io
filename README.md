@@ -8,7 +8,7 @@ Built with React 18, Vite and Tailwind CSS. No dark theme, no glass, no glow —
 - **Sections** — Hero, About (with live facts list), Skills, Projects, Research, Certificates, Experience, Education, Contact
 - **Field-notebook design system** — paper/ink tokens, Newsreader + IBM Plex Sans/Mono, 12-column grid, ruled ledgers
 - **Projects index** — 16:10 plates, manual image dots, whole-row links; newer repos show real UI captures, older ones hand-drawn diagram plates
-- **Certificates** — contact sheet of five featured records (scan, title, issuer, category/date; full notes in the lightbox); full 22-certificate archive with category filters, live search and a keyboard-accessible lightbox at `#/certificates`
+- **Certificates** — contact sheet of six featured records (scan, title, issuer, category/date; full notes in the lightbox); full 23-certificate archive with category filters, live search and a keyboard-accessible lightbox at `#/certificates`
 - **Research** — citation-style entries with accepted status, authors (own name marked), venue, abstract and keywords
 - **Performance** — certificate scans compressed to ~2.2 MB total (WebP), 3.3 MB image payload overall
 - **Sharing card** — 1200×630 Open Graph / Twitter image plus `Person` JSON-LD in `index.html`
@@ -51,7 +51,7 @@ Older repo plates are hand-drawn SVGs in the same paper/ink palette.
 
 ### Certificates
 
-Add entries to the `certificates` array in `content.js` (first five on the home page, all in
+Add entries to the `certificates` array in `content.js` (first six on the home page, all in
 the archive). Scans live in `public/certificates/`; run them through `magick input.jpg -resize '1500x1500>' -strip -quality 80 output.webp`
 to keep the archive light.
 

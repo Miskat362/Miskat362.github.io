@@ -9,8 +9,9 @@ export default function Certificates({ onViewAll }) {
   const [activeCertIndex, setActiveCertIndex] = useState(null)
   const triggerRef = useRef(null)
 
-  // Five featured certificates; the rest live on the archive page.
-  const featuredCerts = certificates.slice(0, 5)
+  // Six featured certificates fill two rows of the three-column grid; the
+  // rest live on the archive page.
+  const featuredCerts = certificates.slice(0, 6)
   const totalCount = certificates.length
 
   const activeCert =
