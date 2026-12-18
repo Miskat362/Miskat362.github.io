@@ -26,9 +26,23 @@ export default function Hero() {
     >
       <div className="grid w-full items-start gap-12 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-7">
-          <motion.p {...rise(0)} className="meta">
+          <motion.a
+            {...rise(0)}
+            href="#research"
+            onClick={(e) => {
+              e.preventDefault()
+              const el = document.querySelector('#research')
+              if (!el) return
+              el.scrollIntoView({
+                behavior: reduce ? 'auto' : 'smooth',
+                block: 'start',
+              })
+              history.replaceState(null, '', '#research')
+            }}
+            className="meta group inline-flex items-center gap-1.5 underline decoration-transparent decoration-1 underline-offset-4 transition-colors duration-150 hover:text-ink hover:decoration-accent focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
             {profile.status}
-          </motion.p>
+          </motion.a>
 
           <motion.h1
             {...rise(0.06)}

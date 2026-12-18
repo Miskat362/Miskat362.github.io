@@ -87,6 +87,23 @@ export function ArrowUp(props) {
   )
 }
 
+export function CopyIcon(props) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="9" y="9" width="11" height="11" rx="1.5" />
+      <path d="M5 15H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 3h9a1.5 1.5 0 0 1 1.5 1.5V5" />
+    </svg>
+  )
+}
+
+export function CheckIcon(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="m4.5 12.5 5 5 10-11" />
+    </svg>
+  )
+}
+
 const map = {
   github: GitHubIcon,
   linkedin: LinkedInIcon,

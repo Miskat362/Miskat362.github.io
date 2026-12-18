@@ -32,6 +32,7 @@ export default function App() {
       ? 'certificates'
       : 'home'
   })
+  const [sketchOn, setSketchOn] = useState(true)
 
   // Synchronize view on hash changes or browser back/forward buttons
   useEffect(() => {
@@ -172,7 +173,7 @@ export default function App() {
       ) : (
         <>
           <div className="relative">
-            <MarginThread />
+            {sketchOn && <MarginThread />}
             <main id="main" tabIndex={-1} className="relative z-10 focus:outline-none">
               <Hero />
               <About />
@@ -185,7 +186,10 @@ export default function App() {
               <Contact />
             </main>
           </div>
-          <Footer />
+          <Footer
+            sketchOn={sketchOn}
+            onToggleSketch={() => setSketchOn((value) => !value)}
+          />
         </>
       )}
     </>

@@ -1,13 +1,22 @@
+import { useState } from 'react'
 import Section from './Section'
 import Slideshow from './Slideshow'
 import { projects } from '../data/content'
 import { ArrowUpRight, GitHubIcon } from './Icons'
 
+const INITIAL_VISIBLE = 5
+
 export default function Projects() {
+  const [showAll, setShowAll] = useState(false)
+  const visibleProjects = showAll
+    ? projects
+    : projects.slice(0, INITIAL_VISIBLE)
+  const canToggle = projects.length > INITIAL_VISIBLE
+
   return (
     <Section id="projects" title="Projects">
-      <ul className="border-b border-rule">
-        {projects.map((p) => (
+      <ul id="projects-list" className="border-b border-rule">
+        {visibleProjects.map((p) => (
           <li
             key={p.title}
             className="group relative grid gap-4 border-t border-rule py-6 md:grid-cols-12 md:gap-8 md:py-7"
@@ -53,6 +62,28 @@ export default function Projects() {
           </li>
         ))}
       </ul>
+
+      {canToggle && (
+        <div className="mt-6">
+          <button
+            type="button"
+            onClick={() => setShowAll((value) => !value)}
+            aria-expanded={showAll}
+            aria-controls="projects-list"
+            className="group inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-ink-muted underline decoration-rule decoration-1 underline-offset-4 transition-colors duration-150 hover:text-ink hover:decoration-accent focus-visible:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            {showAll ? 'Show fewer' : `Show all ${projects.length} projects`}
+            <span
+              aria-hidden="true"
+              className={`font-mono text-[13px] leading-none transition-transform duration-150 ${
+                showAll ? 'group-hover:-translate-y-0.5' : 'group-hover:translate-y-0.5'
+              }`}
+            >
+              {showAll ? '↑' : '↓'}
+            </span>
+          </button>
+        </div>
+      )}
 
       <div className="mt-10">
         <a

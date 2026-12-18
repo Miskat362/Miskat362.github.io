@@ -55,17 +55,18 @@ names — never as a technical costume or a section label.
 | Section | Pattern |
 |---|---|
 | Nav | flat bar, name left, links right, quiet CTA; hairline appears on scroll; active section underlined in accent with `aria-current`; no pill, no glass |
-| Hero | left-aligned masthead; name in serif; one-sentence positioning; two actions max; portrait in a hairline frame |
+| Hero | left-aligned masthead; name in serif; one-sentence positioning; two actions max; research-status badge smooth-scrolls to `#research`; portrait in a hairline frame |
 | About | prose column + definition list of facts with mono figures; no stat cards |
 | Skills | ruled glossary: serif term left, comma-separated stack right |
-| Projects | ruled index: 16:10 plate in cols 1–3, serif title and summary in cols 4–12, whole row is the link |
+| Projects | ruled index: 16:10 plate in cols 1–3, serif title and summary in cols 4–12, whole row is the link; first five shown with an editorial `Show all 11 projects` / `Show fewer` toggle |
 | Research | citation entries: status and year in the margin, title / authors / venue / abstract / keywords |
 | Certificates | contact sheet: 4:3 scan in a hairline frame, title/issuer/category/date beneath; long notes live in the lightbox |
 | Experience | single-column ruled timeline, dates in a left mono column |
 | Education | three records hung from their own rules |
-| Contact | sign-off: statement, email as a large serif link, channels as labelled lines |
+| Contact | sign-off: statement, email as a large serif link with a 44px copy-email icon button (`Copied` confirmation for 2s), channels as labelled lines |
+| Footer | copyright left; subtle `Sketch: On / Off` toggle next to `Back to top ↑` |
 | Archive page | `#/certificates`: same sheet under its own H1 (cards H2), instant scroll-to-top with focus and title update, category filters as underlined text, bottom-ruled search with live count |
-| Margin thread | one continuous ink thread in the right margin; six compact motifs plus quiet tick pass-throughs, no labels beyond a single `loss` axis note; hidden below 1280px, spine and tiny nodes at 1280–1439px |
+| Story-flow canvas | one continuous decorative ink thread weaving both margins and crossing between sections via a spring coil + sine wave, stepped PCB trace, heartbeat pulse, wide wave, double-helix braid, three ascending architectural steps, and a wide cross-page slingshot with a 360° loop-de-loop into a paper plane; scroll-drawn motifs (`{ }`, database cylinder, neural hub, convergence loss curve, contact-sheet grid, git commit graph, open book + graduation cap + knowledge tree); six faint floating sketches with spring cursor parallax on desktop; hidden only on `#/certificates` |
 
 ## Imagery
 
@@ -75,15 +76,18 @@ newer projects use real UI captures cropped to their focal panel. Certificates a
 
 ## Motion
 
-- One authored moment (hero entrance) plus one ambient right-margin thread.
-- The thread is decorative and non-interactive: ink-only, 1px, hidden below 1280px, spine and tiny
-  nodes at 1280–1439px, full motifs at 1440px and above.
-- It draws with scroll and reveals motifs once; no loops, no accent, no cursor parallax, no second
-  progress meter.
+- One authored moment (hero entrance) plus one ambient organic story-flow canvas behind the home view.
+- The canvas is decorative and non-interactive, aligned to section positions with `ResizeObserver`, and
+  hidden only on the archive route. A solid accent pen tip rides the leading edge of the scroll-drawn path.
+- Breakpoints: `>= 1200px` full left↔right weaving path, large scroll-drawn motifs, floating opposite-side
+  sketches and spring-damped cursor parallax (±12–15px, fine-pointer only); `768–1199px` clean right-gutter
+  wave with compact motifs and pen tip, no floating sketches; `< 768px` 16px far-right gutter wave with
+  pen tip and tiny gap micro-motifs.
 - Transitions 140–180ms on color, underline, opacity; transform ≤ 2px. No looping animation.
 - Link underline: 1px accent, grows from the left. `:focus-visible` 2px accent outline, 2px offset.
 - Navigation and close controls are native 44px targets on touch; mobile menu exits before scrolling; route changes jump instantly.
-- `prefers-reduced-motion` renders the thread static and shortens everything else to zero (including modal and menu transitions).
+- `prefers-reduced-motion` renders the complete static canvas for the current breakpoint (no pen animation or
+  parallax) and shortens everything else to zero (including modal and menu transitions).
 
 ## Final state
 
